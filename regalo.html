@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mejor amigo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0202; /* Fondo muy oscuro */
+            display: flex;
+            flex-direction: column; /* Para centrar verticalmente el texto */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            color: #fceabb;
+            position: relative; /* Necesario para posicionar la fogata y las chispas */
+        }
+
+        /* Contenedor de la Fogata - ahora una imagen GIF */
+        .fire-container {
+            position: absolute;
+            bottom: 5%; /* Un poco más abajo para que el texto quede más centrado */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 5; /* Asegura que esté detrás del texto pero sobre el fondo */
+        }
+
+        .realistic-fire {
+            width: 420px; /* Ajusta el tamaño según prefieras */
+            height: auto;
+            opacity: 0.7; /* Transparencia para que sea "tenue" */
+            filter: drop-shadow(0 0 15px rgba(255, 69, 0, 0.5)); /* Suave resplandor */
+        }
+
+        /* Texto con aparición paulatina */
+        .message-container {
+            text-align: center;
+            z-index: 10; /* Asegura que el texto esté por encima de la fogata */
+            padding: 20px;
+            position: relative; /* Para que las líneas no se muevan por la fogata */
+            top: -10vh; /* Sube el texto un poco para que la fogata no lo tape */
+        }
+
+        .line1, .line2 {
+            opacity: 0;
+            margin: 20px 0;
+        }
+
+        .line1 {
+            font-size: 1.8rem;
+            animation: fadeIn 3s ease-in forwards;
+            animation-delay: 1s;
+        }
+
+        .line2 {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #d4a373;
+            animation: fadeIn 3s ease-in forwards;
+            animation-delay: 5s; /* Aparece después de la primera línea */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chispas de fondo */
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ffcc00;
+            border-radius: 50%;
+            animation: fly 5s infinite;
+            z-index: 6; /* Detrás del texto, pero encima de la fogata */
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) translateX(0); opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fire-container">
+        <img src="https://i.pinimg.com/originals/4a/f0/93/4af093577268a01a3441770a17780865.gif" alt="Fogata realista" class="realistic-fire">
+    </div>
+
+    <div class="message-container">
+        <div class="line1">Feliz Navidad 2025, mejor amigo, Carlos Caicedo.</div>
+        <div class="line2">Por un 2026 con más compartires.</div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 30; i++) {
+            let spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = Math.random() * 100 + 'vw';
+            spark.style.bottom = '0';
+            spark.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            spark.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(spark);
+        }
+    </script>
+</body>
+</html>
